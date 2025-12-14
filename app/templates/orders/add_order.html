@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% import "bootstrap/wtf.html" as wtf %}
+
+{% block title %}Add Order{% endblock %}
+
+{% block content %}
+    <h2>Add New Order</h2>
+    <form method="POST" action="{{ url_for('main.add_order') }}">
+        {{ form.hidden_tag() }}
+        {{ wtf.form_field(form.order_number) }}
+        {{ wtf.form_field(form.customer_name) }}
+        {{ wtf.form_field(form.customer_email) }}
+        {{ wtf.form_field(form.status) }}
+
+        <h3>Order Items</h3>
+        <div id="order-items-container">
+            {% for item_form in form.order_items %}
+                <div class="form-row border p-3 mb-2 order-item-entry">
+                    <div class="col-md-4">
+                        {{ wtf.form_field(item_form.product) }}
+                    </div>
+                    <div class="col-md-4">
+                        {{ wtf.form_field(item_form.quantity) }}
+                    </div>
+                    <div class="col-md-4">
+                        {{ wtf.form_field(item_form.price) }}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        <button type="button" class="btn btn-secondary mb-3" id="add-item">Add Another Item</button>
+
+        {{ wtf.form_field(form.submit) }}
+    </form>
+
+    {# Hidden template for new order items #}
+    <div id="order-item-template" style="display: none;">
+        <div class="form-row border p-3 mb-2 order-item-entry">
+            <div class="col-md-4">
+                {{ wtf.form_field(form.order_items.entries[0].form.product) }}
+            </div>
+            <div class="col-md-4">
+                {{ wtf.form_field(form.order_items.entries[0].form.quantity) }}
+            </div>
+            <div class="col-md-4">
+                {{ wtf.form_field(form.order_items.entries[0].form.price) }}
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script>
+    $(function() {
+        $('#add-item').click(function() {
+            var newEntry = $('#order-item-template').children().clone();
+            var formIdx = $('#order-items-container').children('.order-item-entry').length;
+
+            newEntry.find('input, select, label').each(function() {
+                var elem = $(this);
+                var oldName = elem.attr('name') || '';
+                var oldId = elem.attr('id') || '';
+                var oldFor = elem.attr('for') || '';
+
+                // Update name attribute
+                if (oldName) {
+                    var newName = oldName.replace(/order_items-\d+/, 'order_items-' + formIdx);
+                    elem.attr('name', newName);
+                }
+
+                // Update id attribute
+                if (oldId) {
+                    var newId = oldId.replace(/order_items-\d+/, 'order_items-' + formIdx);
+                    elem.attr('id', newId);
+                }
+
+                // Update 'for' attribute for labels
+                if (oldFor) {
+                    var newFor = oldFor.replace(/order_items-\d+/, 'order_items-' + formIdx);
+                    elem.attr('for', newFor);
+                }
+
+                // Clear values for new fields
+                if (elem.is('input') || elem.is('select')) {
+                    elem.val('');
+                }
+            });
+            $('#order-items-container').append(newEntry);
+        });
+    });
+</script>
+{% endblock %}

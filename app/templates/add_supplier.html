@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% import "bootstrap/wtf.html" as wtf %}
+
+{% block title %}Add Supplier{% endblock %}
+
+{% block content %}
+    <h2>Add Supplier</h2>
+    <form method="POST" action="{{ url_for('main.add_supplier') }}">
+        {{ form.hidden_tag() }}
+        {{ wtf.form_field(form.name) }}
+        {{ wtf.form_field(form.contact_person) }}
+        {{ wtf.form_field(form.phone) }}
+        {{ wtf.form_field(form.email) }}
+        {{ wtf.form_field(form.submit) }}
+    </form>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Products{% endblock %}
+
+{% block content %}
+    <h2>Products</h2>
+    <a href="{{ url_for('main.add_product') }}" class="btn btn-primary mb-3">Add Product</a>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Quantity</th>
+                <th>SKU</th>
+                <th>Location</th>
+                <th>Supplier</th>
+                <th>Expiry Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.name }}</td>
+                <td>{{ product.category }}</td>
+                <td>{{ product.quantity }}</td>
+                <td>{{ product.sku }}</td>
+                <td>{{ product.storage_location }}</td>
+                <td>{{ product.supplier.name }}</td>
+                <td>{{ product.expiry_date.strftime('%Y-%m-%d') if product.expiry_date else '' }}</td>
+                <td>
+                    <a href="{{ url_for('main.edit_product', id=product.id) }}" class="btn btn-sm btn-info">Edit</a>
+                    <form action="{{ url_for('main.delete_product', id=product.id) }}" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
+                    </form>
+                    <a href="{{ url_for('main.generate_barcode', id=product.id) }}" class="btn btn-sm btn-secondary">Barcode</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <nav>
+        <ul class="pagination">
+            {% for page_num in pagination.iter_pages() %}
+                {% if page_num %}
+                    <li class="page-item {% if page_num == pagination.page %}active{% endif %}">
+                        <a class="page-link" href="{{ url_for('main.products', page=page_num) }}">{{ page_num }}</a>
+                    </li>
+                {% else %}
+                    <li class="page-item disabled"><span class="page-link">...</span></li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+    </nav>
+{% endblock %}

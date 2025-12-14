@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% import "bootstrap/wtf.html" as wtf %}
+
+{% block title %}Edit User{% endblock %}
+
+{% block content %}
+    <h2>Edit User: {{ user.username }}</h2>
+    <form method="POST" action="{{ url_for('admin.edit_user', id=user.id) }}">
+        {{ form.hidden_tag() }}
+        {{ wtf.form_field(form.email) }}
+        {{ wtf.form_field(form.username) }}
+        {{ wtf.form_field(form.role) }}
+        {{ wtf.form_field(form.submit) }}
+    </form>
+{% endblock %}

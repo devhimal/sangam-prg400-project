@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% import "bootstrap/wtf.html" as wtf %}
+
+{% block title %}Stock Out{% endblock %}
+
+{% block content %}
+    <h2>Stock Out</h2>
+    <form method="POST" action="{{ url_for('main.stock_out') }}">
+        {{ form.hidden_tag() }}
+        {{ wtf.form_field(form.product) }}
+        {{ wtf.form_field(form.quantity) }}
+        {{ wtf.form_field(form.notes) }}
+        {{ wtf.form_field(form.submit) }}
+    </form>
+{% endblock %}

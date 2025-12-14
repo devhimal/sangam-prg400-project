@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% import "bootstrap/wtf.html" as wtf %}
+
+{% block title %}Edit Product{% endblock %}
+
+{% block content %}
+    <h2>Edit Product</h2>
+    <form method="POST" action="{{ url_for('main.edit_product', id=product.id) }}">
+        {{ form.hidden_tag() }}
+        {{ wtf.form_field(form.name) }}
+        {{ wtf.form_field(form.category) }}
+        {{ wtf.form_field(form.quantity) }}
+        {{ wtf.form_field(form.sku) }}
+        {{ wtf.form_field(form.storage_location) }}
+        {{ wtf.form_field(form.supplier) }}
+        {{ wtf.form_field(form.expiry_date) }}
+        {{ wtf.form_field(form.low_stock_threshold) }}
+        {{ wtf.form_field(form.submit) }}
+    </form>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Order Details{% endblock %}
+
+{% block content %}
+    <h2>Order Details: {{ order.order_number }}</h2>
+    <p><strong>Customer Name:</strong> {{ order.customer_name }}</p>
+    <p><strong>Customer Email:</strong> {{ order.customer_email }}</p>
+    <p><strong>Order Date:</strong> {{ order.order_date.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+    <p><strong>Status:</strong> {{ order.status }}</p>
+    <p><strong>Created By:</strong> {{ order.user.username }}</p>
+
+    <h3>Order Items</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price per unit</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in order.order_items %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ "%.2f"|format(item.price) }}</td>
+                <td>{{ "%.2f"|format(item.quantity * item.price) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ url_for('main.edit_order', id=order.id) }}" class="btn btn-warning">Edit Order</a>
+    {% if order.status == 'Pending' %}
+        <form action="{{ url_for('main.process_order', id=order.id) }}" method="post" style="display:inline;">
+            <button type="submit" class="btn btn-success" onclick="return confirm('Are you sure you want to process this order?')">Process Order</button>
+        </form>
+    {% endif %}
+    <a href="{{ url_for('main.orders') }}" class="btn btn-secondary">Back to Orders</a>
+{% endblock %}

@@ -1,0 +1,12 @@
+Flask
+Flask-SQLAlchemy
+Flask-Migrate
+Flask-Login
+Flask-WTF
+Flask-Bootstrap
+python-dotenv
+requests
+Werkzeug
+email-validator
+gunicorn
+wtforms-sqlalchemy
